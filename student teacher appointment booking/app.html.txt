@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher-Student Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background: #3b82f6;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        table {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #3b82f6;
+            color: white;
+        }
+        .action-btn {
+            padding: 5px 8px;
+            background: #ef4444;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .action-btn:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Appointment</h2>
+    <form id="appointmentForm">
+        <label>Student Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Subject</label>
+        <select id="subject" required>
+            <option value="">Select Subject</option>
+            <option>Math</option>
+            <option>Science</option>
+            <option>English</option>
+            <option>Computer</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" id="date" required>
+
+        <label>Time</label>
+        <input type="time" id="time" required>
+
+        <label>Message</label>
+        <textarea id="message" rows="3"></textarea>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <table id="appointmentsTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+    let form = document.getElementById("appointmentForm");
+    let tableBody = document.querySelector("#appointmentsTable tbody");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let subject = document.getElementById("subject").value;
+        let date = document.getElementById("date").value;
+        let time = document.getElementById("time").value;
+        let message = document.getElementById("message").value;
+
+        let newRow = tableBody.insertRow();
+        newRow.insertCell(0).textContent = name;
+        newRow.insertCell(1).textContent = subject;
+        newRow.insertCell(2).textContent = date;
+        newRow.insertCell(3).textContent = time;
+
+        let actionCell = newRow.insertCell(4);
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.classList.add("action-btn");
+        deleteBtn.onclick = function() {
+            tableBody.removeChild(newRow);
+        };
+        actionCell.appendChild(deleteBtn);
+
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
